@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reflex Test Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 340px;
+    }
+    #startBtn, #targetBtn, #retryBtn {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      border: none;
+      background: #4285f4;
+      color: #fff;
+      cursor: pointer;
+      margin: 16px 0;
+      transition: background 0.2s;
+    }
+    #targetBtn {
+      background: #34a853;
+    }
+    #retryBtn {
+      background: #fbbc05;
+      color: #333;
+    }
+    .hidden {
+      display: none;
+    }
+    #result {
+      font-size: 1.3rem;
+      margin: 18px 0;
+      color: #333;
+      min-height: 2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Reflex Test</h2>
+    <p>Click "Start" and wait for the green button. Click it as fast as possible!</p>
+    <button id="startBtn">Start</button>
+    <button id="targetBtn" class="hidden">CLICK!</button>
+    <div id="result"></div>
+    <button id="retryBtn" class="hidden">Try Again</button>
+  </div>
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const targetBtn = document.getElementById('targetBtn');
+    const resultDiv = document.getElementById('result');
+    const retryBtn = document.getElementById('retryBtn');
+    let startTime = 0;
+    let timeoutId = null;
+
+    function startGame() {
+      startBtn.classList.add('hidden');
+      resultDiv.textContent = 'Wait for it...';
+      retryBtn.classList.add('hidden');
+      targetBtn.classList.add('hidden');
+      // Random delay between 1 and 3 seconds
+      const delay = 1000 + Math.random() * 2000;
+      timeoutId = setTimeout(() => {
+        targetBtn.classList.remove('hidden');
+        startTime = Date.now();
+        resultDiv.textContent = '';
+      }, delay);
+    }
+
+    function targetClicked() {
+      const reaction = Date.now() - startTime;
+      resultDiv.textContent = `Your reaction time: ${reaction} ms`;
+      targetBtn.classList.add('hidden');
+      retryBtn.classList.remove('hidden');
+    }
+
+    function retryGame() {
+      startBtn.classList.remove('hidden');
+      resultDiv.textContent = '';
+      retryBtn.classList.add('hidden');
+      targetBtn.classList.add('hidden');
+      clearTimeout(timeoutId);
+    }
+
+    startBtn.addEventListener('click', startGame);
+    targetBtn.addEventListener('click', targetClicked);
+    retryBtn.addEventListener('click', retryGame);
+  </script>
+</body>
+</html>
